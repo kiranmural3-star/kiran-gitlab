@@ -1,0 +1,10 @@
+# Python & Database Exclusions
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.sqlite3
+.venv/
+venv/
+ENV/
+.env

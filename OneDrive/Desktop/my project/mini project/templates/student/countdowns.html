@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item"><a href="/" class="nav-btn-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+    <li class="nav-item"><a href="/study-plan" class="nav-btn-link"><span class="nav-icon">⭐</span> Smart Study Plan</a></li>
+    <li class="nav-item"><a href="/subjects" class="nav-btn-link"><span class="nav-icon">📚</span> Subjects</a></li>
+    <li class="nav-item"><a href="/tasks" class="nav-btn-link"><span class="nav-icon">☑️</span> All Tasks</a></li>
+    <li class="nav-item"><a href="/countdowns" class="nav-btn-link active"><span class="nav-icon">⏳</span> Exam Countdowns</a></li>
+    <li class="nav-item"><a href="/analytics" class="nav-btn-link"><span class="nav-icon">📈</span> Performance Analytics</a></li>
+  </ul>
+</aside>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Exam Countdown Timers</h1>
+    <p>Live ticker counting down days, hours, and minutes remaining for every upcoming exam.</p>
+  </div>
+</div>
+
+<div id="exam-countdown-container" class="exam-grid">
+  <div class="empty-state-box" style="grid-column: 1/-1;">
+    <div style="font-size:2.5rem; margin-bottom:0.5rem;">⏳</div>
+    <h3>No registered exams found</h3>
+    <p>Add subjects with upcoming exam dates to see countdown timers.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

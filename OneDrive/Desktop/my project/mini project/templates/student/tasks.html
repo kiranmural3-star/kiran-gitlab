@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item"><a href="/" class="nav-btn-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+    <li class="nav-item"><a href="/study-plan" class="nav-btn-link"><span class="nav-icon">⭐</span> Smart Study Plan</a></li>
+    <li class="nav-item"><a href="/subjects" class="nav-btn-link"><span class="nav-icon">📚</span> Subjects</a></li>
+    <li class="nav-item"><a href="/tasks" class="nav-btn-link active"><span class="nav-icon">☑️</span> All Tasks</a></li>
+    <li class="nav-item"><a href="/countdowns" class="nav-btn-link"><span class="nav-icon">⏳</span> Exam Countdowns</a></li>
+    <li class="nav-item"><a href="/analytics" class="nav-btn-link"><span class="nav-icon">📈</span> Performance Analytics</a></li>
+  </ul>
+</aside>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Task Management</h1>
+    <p>Create, track, and complete study topics and assignments across all subjects.</p>
+  </div>
+  <button class="btn btn-primary" id="btn-open-add-task">+ Add New Task</button>
+</div>
+
+<div class="glass-card">
+  <div id="all-tasks-container" class="task-item-list">
+    <div class="empty-state-box">
+      <div style="font-size:2.5rem; margin-bottom:0.5rem;">☑️</div>
+      <h3>No tasks added yet</h3>
+      <p>Click "+ Add New Task" to create your first study topic.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD TASK -->
+<div class="modal-overlay" id="modal-add-task">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">Add Study Task</h3>
+      <button class="close-modal-btn" id="close-add-task-modal">&times;</button>
+    </div>
+    <form id="form-add-task">
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <select id="task-subject-select" class="form-select" required>
+          <option value="">Select Subject...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Task Title / Topic</label>
+        <input type="text" id="task-title-input" class="form-input" placeholder="e.g. Study Normalization, Inheritance" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estimated Hours</label>
+        <input type="number" step="0.5" id="task-hours-input" class="form-input" value="1.0" min="0.5" max="10.0" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Deadline</label>
+        <input type="date" id="task-deadline-input" class="form-input">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Create Task</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

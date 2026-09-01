@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item"><a href="/" class="nav-btn-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+    <li class="nav-item"><a href="/study-plan" class="nav-btn-link active"><span class="nav-icon">⭐</span> Smart Study Plan</a></li>
+    <li class="nav-item"><a href="/subjects" class="nav-btn-link"><span class="nav-icon">📚</span> Subjects</a></li>
+    <li class="nav-item"><a href="/tasks" class="nav-btn-link"><span class="nav-icon">☑️</span> All Tasks</a></li>
+    <li class="nav-item"><a href="/countdowns" class="nav-btn-link"><span class="nav-icon">⏳</span> Exam Countdowns</a></li>
+    <li class="nav-item"><a href="/analytics" class="nav-btn-link"><span class="nav-icon">📈</span> Performance Analytics</a></li>
+  </ul>
+</aside>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Automatic Priority Study Plan ⭐</h1>
+    <p>Tasks are dynamically prioritized based on Exam Proximity, Subject Difficulty, and Remaining Workload.</p>
+  </div>
+</div>
+
+<div class="glass-card" style="margin-bottom: 1.5rem;">
+  <div>
+    <h3 style="font-family:var(--font-heading); font-size:1.1rem; color:var(--accent-cyan);">💡 Priority Formula Engine:</h3>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">
+      <strong>High Priority:</strong> Exam within 5 days or difficulty rating 4-5.<br>
+      <strong>Medium Priority:</strong> Exam within 6-12 days.<br>
+      <strong>Low Priority:</strong> Exam later than 12 days or low difficulty.
+    </p>
+  </div>
+</div>
+
+<div class="glass-card">
+  <div class="card-header">
+    <div class="card-title">Ranked Priority Matrix</div>
+  </div>
+  <div id="ranked-study-plan-container" class="task-item-list">
+    <div class="empty-state-box">
+      <div style="font-size:2.5rem; margin-bottom:0.5rem;">⭐</div>
+      <h3>No pending tasks to rank</h3>
+      <p>All tasks have been completed or no subjects added yet.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

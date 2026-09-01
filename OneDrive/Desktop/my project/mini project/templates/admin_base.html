@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - StudyPulse{% endblock %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item">
+      <a href="/admin" class="nav-btn-link {% if request.path == '/admin' or request.path == '/admin/' %}active{% endif %}">
+        <span class="nav-icon">📊</span> Admin Dashboard
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/admin/students" class="nav-btn-link {% if '/admin/students' in request.path %}active{% endif %}">
+        <span class="nav-icon">👥</span> Student Management
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/admin/presets" class="nav-btn-link {% if '/admin/presets' in request.path or '/admin/subjects' in request.path %}active{% endif %}">
+        <span class="nav-icon">📚</span> Subject Presets
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-quote-box">
+    <div class="quote-title">🛡️ Platform Admin</div>
+    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">
+      Full administrative control over students, presets, and platform analytics.
+    </div>
+  </div>
+</aside>
+{% endblock %}

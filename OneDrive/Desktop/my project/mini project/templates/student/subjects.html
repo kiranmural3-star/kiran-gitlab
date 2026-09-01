@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item"><a href="/" class="nav-btn-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+    <li class="nav-item"><a href="/study-plan" class="nav-btn-link"><span class="nav-icon">⭐</span> Smart Study Plan</a></li>
+    <li class="nav-item"><a href="/subjects" class="nav-btn-link active"><span class="nav-icon">📚</span> Subjects</a></li>
+    <li class="nav-item"><a href="/tasks" class="nav-btn-link"><span class="nav-icon">☑️</span> All Tasks</a></li>
+    <li class="nav-item"><a href="/countdowns" class="nav-btn-link"><span class="nav-icon">⏳</span> Exam Countdowns</a></li>
+    <li class="nav-item"><a href="/analytics" class="nav-btn-link"><span class="nav-icon">📈</span> Performance Analytics</a></li>
+  </ul>
+</aside>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Subjects & Coursework</h1>
+    <p>Manage your enrolled subjects, total units, difficulty levels, and scheduled exam dates.</p>
+  </div>
+  <button class="btn btn-primary" id="btn-open-add-subject">+ Add Subject</button>
+</div>
+
+<div id="subjects-grid-container" class="subjects-grid">
+  <!-- Dynamically populated -->
+  <div class="empty-state-box" style="grid-column: 1/-1;">
+    <div style="font-size:2.5rem; margin-bottom:0.5rem;">📚</div>
+    <h3>No subjects added yet</h3>
+    <p>Click "+ Add Subject" to choose from suggested master subjects or add custom ones.</p>
+  </div>
+</div>
+
+<!-- MODAL: ADD SUBJECT WITH AUTOCOMPLETE PRESETS -->
+<div class="modal-overlay" id="modal-add-subject">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">Add New Subject</h3>
+      <button class="close-modal-btn" id="close-add-subject-modal">&times;</button>
+    </div>
+    <form id="form-add-subject">
+      <div class="form-group">
+        <label class="form-label">Subject Name (Type or Select Suggested Preset)</label>
+        <input type="text" id="subj-name-input" class="form-input" list="preset-suggestions" placeholder="e.g. Java Programming, DBMS" required>
+        <datalist id="preset-suggestions">
+          <!-- Populated dynamically via JS from /api/presets -->
+        </datalist>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of Units</label>
+        <input type="number" id="subj-units-input" class="form-input" min="1" max="20" value="5" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Difficulty Level (1 = Easy, 5 = Very Hard)</label>
+        <select id="subj-diff-input" class="form-select">
+          <option value="1">Level 1 - Easy</option>
+          <option value="2">Level 2 - Moderate</option>
+          <option value="3" selected>Level 3 - Medium</option>
+          <option value="4">Level 4 - Hard</option>
+          <option value="5">Level 5 - Very Hard</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Exam Date & Time</label>
+        <input type="datetime-local" id="subj-exam-input" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Theme Color Tag</label>
+        <select id="subj-color-input" class="form-select">
+          <option value="#ef4444">Coral Red</option>
+          <option value="#f59e0b">Amber Gold</option>
+          <option value="#10b981">Emerald Green</option>
+          <option value="#8b5cf6">Electric Violet</option>
+          <option value="#06b6d4" selected>Cyan Blue</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Save Subject</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

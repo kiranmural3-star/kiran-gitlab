@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Smart Student Study Planner & Performance Tracker{% endblock %}</title>
+  <meta name="description" content="Smart study planning, performance analytics, and administrative management.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Shared Jinja2 Navbar Component -->
+    <header class="navbar">
+      <div class="brand">
+        <a href="/" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.75rem;">
+          <div class="brand-icon">🎓</div>
+          <span>Study<span class="brand-highlight">Pulse</span></span>
+        </a>
+      </div>
+
+      <div class="user-profile-widget">
+        {% if session.get('user_id') %}
+          {% if session.get('is_admin') == 1 %}
+            <span class="badge-priority high" style="padding:0.4rem 0.8rem; font-size:0.85rem;">🛡️ Admin Mode</span>
+            <a href="/admin" class="btn btn-secondary" style="padding:0.4rem 0.9rem; font-size:0.85rem;">Admin Panel</a>
+            <a href="/admin/logout" class="btn btn-danger-sm" style="padding:0.4rem 0.9rem;">Logout</a>
+          {% else %}
+            <div class="daily-reminder-pill" id="reminder-banner">
+              🔥 Loading study plan...
+            </div>
+            <button class="user-avatar-btn">
+              <span style="font-size:1.1rem;">👤</span>
+              <span id="user-name-display">{{ session.get('user_name', 'Student') }}</span>
+            </button>
+            <button onclick="studentLogout()" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.8rem;">Logout</button>
+          {% endif %}
+        {% else %}
+          <a href="/login" class="btn btn-secondary" style="padding:0.4rem 1rem; font-size:0.85rem;">Student Login</a>
+          <a href="/admin/login" class="btn btn-primary" style="padding:0.4rem 1rem; font-size:0.85rem;">Admin Login</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    {% block layout %}
+    <div class="main-wrapper">
+      {% block sidebar %}{% endblock %}
+      <main class="content-area">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    {% endblock %}
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- App Scripts -->
+  <script>
+    async function studentLogout() {
+      try {
+        await fetch("/api/logout", { method: "POST" });
+        window.location.href = "/login";
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

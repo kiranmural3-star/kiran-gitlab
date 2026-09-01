@@ -1,0 +1,108 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Student Management</h1>
+    <p>Search, inspect student accounts, monitor progress, and manage active status.</p>
+  </div>
+</div>
+
+<!-- Search & Action Bar -->
+<div class="glass-card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+  <form method="GET" action="/admin/students" style="display:flex; gap:1rem; flex-wrap:wrap;">
+    <input type="text" name="search" class="form-input" style="flex:1; min-width:240px;" placeholder="Search student name or email..." value="{{ search }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if search %}
+      <a href="/admin/students" class="btn btn-secondary">Clear Search</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- Students Table Card -->
+<div class="glass-card">
+  <div style="overflow-x:auto;">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Email</th>
+          <th>Signup Date</th>
+          <th>Subjects</th>
+          <th>Completion %</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if students and students|length > 0 %}
+          {% for s in students %}
+          <tr>
+            <td>#{{ s.id }}</td>
+            <td style="font-weight:700;">{{ s.name }}</td>
+            <td style="color:var(--text-muted);">{{ s.email }}</td>
+            <td style="font-size:0.85rem; color:var(--text-muted);">{{ s.created_at[:10] if s.created_at else 'N/A' }}</td>
+            <td><span class="subj-pill" style="background:var(--accent-violet);">{{ s.subject_count }} Subjects</span></td>
+            <td>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <div class="progress-bar-container" style="width:70px; height:6px; margin:0;">
+                  <div class="progress-bar-fill" style="width: {{ s.completion_rate }}%;"></div>
+                </div>
+                <span style="font-weight:700; font-size:0.85rem;">{{ s.completion_rate }}%</span>
+              </div>
+            </td>
+            <td>
+              {% if s.status == 'active' %}
+                <span class="badge-priority low">Active</span>
+              {% else %}
+                <span class="badge-priority high">Inactive</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display:flex; gap:0.5rem;">
+                <a href="/admin/students/{{ s.id }}" class="btn btn-secondary" style="padding:0.3rem 0.6rem; font-size:0.8rem;">Inspect</a>
+                <button onclick="toggleStudentStatus({{ s.id }})" class="btn-danger-sm">
+                  {% if s.status == 'active' %}Deactivate{% else %}Activate{% endif %}
+                </button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8" style="text-align:center; padding: 2.5rem 1rem;">
+              <div class="empty-state-box">
+                <div style="font-size:2rem; margin-bottom:0.5rem;">🔍</div>
+                <h3>No students found</h3>
+                <p>No student accounts match your search filter.</p>
+              </div>
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Controls -->
+  {% if total_pages > 1 %}
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; border-top:1px solid var(--border-glass); padding-top:1rem;">
+    <div style="font-size:0.85rem; color:var(--text-muted);">
+      Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong> (Total {{ total_records }} students)
+    </div>
+    <div style="display:flex; gap:0.5rem;">
+      {% if page > 1 %}
+        <a href="/admin/students?page={{ page - 1 }}&search={{ search }}" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.85rem;">Previous</a>
+      {% endif %}
+      {% if page < total_pages %}
+        <a href="/admin/students?page={{ page + 1 }}&search={{ search }}" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.85rem;">Next</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

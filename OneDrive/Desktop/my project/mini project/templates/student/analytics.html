@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item"><a href="/" class="nav-btn-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+    <li class="nav-item"><a href="/study-plan" class="nav-btn-link"><span class="nav-icon">⭐</span> Smart Study Plan</a></li>
+    <li class="nav-item"><a href="/subjects" class="nav-btn-link"><span class="nav-icon">📚</span> Subjects</a></li>
+    <li class="nav-item"><a href="/tasks" class="nav-btn-link"><span class="nav-icon">☑️</span> All Tasks</a></li>
+    <li class="nav-item"><a href="/countdowns" class="nav-btn-link"><span class="nav-icon">⏳</span> Exam Countdowns</a></li>
+    <li class="nav-item"><a href="/analytics" class="nav-btn-link active"><span class="nav-icon">📈</span> Performance Analytics</a></li>
+  </ul>
+</aside>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Performance Report & Insights</h1>
+    <p>Visualize your progress, subject mastery rates, and identify focus areas.</p>
+  </div>
+</div>
+
+<div class="performance-summary-box">
+  <div class="perf-card">
+    <div class="perf-lbl">Completion Rate</div>
+    <div class="perf-val" id="stat-completion-rate">0%</div>
+  </div>
+  <div class="perf-card">
+    <div class="perf-lbl">Strongest Subject</div>
+    <div class="perf-val strong" id="perf-strong-subject">N/A</div>
+  </div>
+  <div class="perf-card">
+    <div class="perf-lbl">Weakest / Focus Subject</div>
+    <div class="perf-val weak" id="perf-weak-subject">N/A</div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div class="glass-card">
+    <div class="card-title">Subject Progress Breakdown (%)</div>
+    <div class="chart-wrapper">
+      <canvas id="subjectProgressChart"></canvas>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <div class="card-title">Task Completion Distribution</div>
+    <div class="chart-wrapper">
+      <canvas id="taskStatusChart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

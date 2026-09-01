@@ -1,0 +1,81 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Platform Admin Dashboard</h1>
+    <p>Overall system statistics, student engagement, and subject analytics.</p>
+  </div>
+</div>
+
+<!-- Admin Stat Cards -->
+<div class="stats-grid">
+  <div class="glass-card stat-card">
+    <div class="stat-icon cyan">👥</div>
+    <div>
+      <div class="stat-val">{{ total_students }}</div>
+      <div class="stat-lbl">Total Students</div>
+    </div>
+  </div>
+
+  <div class="glass-card stat-card">
+    <div class="stat-icon violet">📚</div>
+    <div>
+      <div class="stat-val">{{ total_subjects }}</div>
+      <div class="stat-lbl">Total Subjects</div>
+    </div>
+  </div>
+
+  <div class="glass-card stat-card">
+    <div class="stat-icon emerald">📝</div>
+    <div>
+      <div class="stat-val">{{ total_tasks }}</div>
+      <div class="stat-lbl">Total Tasks</div>
+    </div>
+  </div>
+
+  <div class="glass-card stat-card">
+    <div class="stat-icon amber">⏱️</div>
+    <div>
+      <div class="stat-val">{{ total_sessions }}</div>
+      <div class="stat-lbl">Study Sessions</div>
+    </div>
+  </div>
+</div>
+
+<!-- Platform Completion Rate Banner -->
+<div class="ascii-progress-card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.15)); border-color: rgba(139, 92, 246, 0.3);">
+  <div class="ascii-box-info">
+    <h3 style="color:var(--accent-violet);">🌐 PLATFORM OVERALL TASK COMPLETION RATE</h3>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.25rem;">Combined completion percentage across all registered students and tasks.</p>
+  </div>
+  <div>
+    <div class="stat-val" style="font-size:2.4rem; color:var(--accent-emerald); text-align:right;">
+      {{ overall_completion_rate }}%
+    </div>
+  </div>
+</div>
+
+<!-- Chart Grid -->
+<div class="dashboard-grid">
+  <!-- Bar Chart: Most Studied Subjects -->
+  <div class="glass-card">
+    <div class="card-title">🔥 Most Studied Subjects (Total Logged Hours)</div>
+    <div class="chart-wrapper">
+      <canvas id="adminMostStudiedChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Line Chart: New Signups (Last 30 Days) -->
+  <div class="glass-card">
+    <div class="card-title">📈 New Student Signups (Last 30 Days)</div>
+    <div class="chart-wrapper">
+      <canvas id="adminSignupTrendChart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

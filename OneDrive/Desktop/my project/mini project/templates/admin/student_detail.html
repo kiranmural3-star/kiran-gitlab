@@ -1,0 +1,69 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Student Detail Inspection (Read-Only)</h1>
+    <p>Inspecting account data for <strong>{{ student.name }}</strong> ({{ student.email }}).</p>
+  </div>
+  <a href="/admin/students" class="btn btn-secondary">← Back to Student List</a>
+</div>
+
+<!-- Student Profile Info Box -->
+<div class="glass-card" style="margin-bottom: 1.5rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <h2 style="font-family:var(--font-heading); font-size:1.4rem;">{{ student.name }}</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem;">Email: {{ student.email }} | Target Hours: {{ student.target_daily_hours }} hrs/day</p>
+    </div>
+    <div>
+      {% if student.status == 'active' %}
+        <span class="badge-priority low" style="font-size:0.85rem; padding:0.4rem 0.9rem;">Active Account</span>
+      {% else %}
+        <span class="badge-priority high" style="font-size:0.85rem; padding:0.4rem 0.9rem;">Inactive / Deactivated</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Subjects & Tasks Breakdown -->
+<h2 style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:1rem;">Enrolled Subjects & Task Audit</h2>
+
+<div class="subjects-grid">
+  {% if subjects and subjects|length > 0 %}
+    {% for s in subjects %}
+    <div class="glass-card subject-card" style="border-top: 4px solid {{ s.color }};">
+      <div class="subject-header">
+        <h3 class="subject-title">{{ s.name }}</h3>
+        <span class="subj-pill" style="background:{{ s.color }};">Level {{ s.difficulty }}/5</span>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 0.5rem;">
+        Units: {{ s.total_units }} | Exam Date: {{ s.exam_date }}
+      </div>
+
+      <div style="margin-top:1rem; border-top:1px solid var(--border-glass); padding-top:0.75rem;">
+        <h4 style="font-size:0.9rem; color:var(--accent-cyan); margin-bottom:0.5rem;">Associated Tasks ({{ s.tasks|length }})</h4>
+        {% if s.tasks and s.tasks|length > 0 %}
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.4rem;">
+            {% for t in s.tasks %}
+            <li style="font-size:0.85rem; padding:0.4rem 0.6rem; background:rgba(255,255,255,0.03); border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="{% if t.status == 'completed' %}text-decoration:line-through; color:var(--text-dim);{% endif %}">
+                {% if t.status == 'completed' %}✓{% else %}☐{% endif %} {{ t.title }}
+              </span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">{{ t.estimated_hours }}h</span>
+            </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p style="font-size:0.8rem; color:var(--text-muted);">No tasks added under this subject.</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state-box" style="grid-column: 1/-1;">
+      <p>This student has not added any subjects yet.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+<aside class="sidebar">
+  <ul class="nav-menu">
+    <li class="nav-item">
+      <a href="/" class="nav-btn-link active">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/study-plan" class="nav-btn-link">
+        <span class="nav-icon">⭐</span> Smart Study Plan
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/subjects" class="nav-btn-link">
+        <span class="nav-icon">📚</span> Subjects
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/tasks" class="nav-btn-link">
+        <span class="nav-icon">☑️</span> All Tasks
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/countdowns" class="nav-btn-link">
+        <span class="nav-icon">⏳</span> Exam Countdowns
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/analytics" class="nav-btn-link">
+        <span class="nav-icon">📈</span> Performance Analytics
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-quote-box">
+    <div class="quote-title">💡 Daily Motivation</div>
+    <div id="quote-text">“Success is the sum of small efforts, repeated day in and day out.”</div>
+  </div>
+</aside>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Student Dashboard</h1>
+    <p>Welcome back! Here is your automatic study plan and exam readiness preview.</p>
+  </div>
+</div>
+
+<!-- Quick Stats Cards -->
+<div class="stats-grid">
+  <div class="glass-card stat-card">
+    <div class="stat-icon cyan">📝</div>
+    <div>
+      <div class="stat-val" id="stat-total-tasks">0</div>
+      <div class="stat-lbl">Total Tasks</div>
+    </div>
+  </div>
+  <div class="glass-card stat-card">
+    <div class="stat-icon emerald">✅</div>
+    <div>
+      <div class="stat-val" id="stat-completed-tasks">0</div>
+      <div class="stat-lbl">Completed</div>
+    </div>
+  </div>
+  <div class="glass-card stat-card">
+    <div class="stat-icon violet">🔥</div>
+    <div>
+      <div class="stat-val" id="stat-completion-rate">0%</div>
+      <div class="stat-lbl">Completion Rate</div>
+    </div>
+  </div>
+  <div class="glass-card stat-card">
+    <div class="stat-icon amber">🏆</div>
+    <div>
+      <div class="stat-val" id="perf-strong-subject">N/A</div>
+      <div class="stat-lbl">Strongest Subject</div>
+    </div>
+  </div>
+</div>
+
+<!-- ASCII Progress Bar Widget -->
+<div class="ascii-progress-card">
+  <div class="ascii-box-info">
+    <h3>⚡ TODAY'S OVERALL STUDY PROGRESS</h3>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.25rem;">Real-time progress calculation based on completed tasks across all subjects.</p>
+  </div>
+  <div>
+    <div class="ascii-code-display" id="ascii-progress-display">
+      Progress: ███████░░░ 70%
+    </div>
+    <div style="font-size:0.8rem; color:var(--text-dim); text-align:right; margin-top:0.4rem;" id="overall-pct-text">
+      70% Completed
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Grid -->
+<div class="dashboard-grid">
+  <!-- Left: Today's Smart Study Plan -->
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>⭐ TODAY'S STUDY PLAN</span>
+        <span class="badge-priority high">Auto Priority</span>
+      </div>
+      <a href="/study-plan" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.8rem;">View All Ranked Tasks</a>
+    </div>
+
+    <div id="todays-plan-container" class="task-item-list">
+      <!-- Empty State Default -->
+      <div class="empty-state-box">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🎉</div>
+        <h3>No Pending Tasks Today</h3>
+        <p>You're all caught up! Add a new task to continue your progress.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Upcoming Exams Widget -->
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>⏳ Upcoming Exams</span>
+      </div>
+    </div>
+    
+    <div id="exam-countdown-container" class="exam-grid" style="grid-template-columns: 1fr;">
+      <div class="empty-state-box">
+        <p>No exams registered yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 1: ADD SUBJECT -->
+<div class="modal-overlay" id="modal-add-subject">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">Add New Subject</h3>
+      <button class="close-modal-btn" id="close-add-subject-modal">&times;</button>
+    </div>
+    <form id="form-add-subject">
+      <div class="form-group">
+        <label class="form-label">Subject Name (Type or Select Preset)</label>
+        <input type="text" id="subj-name-input" class="form-input" list="preset-suggestions" placeholder="e.g. Java, DBMS, Python" required>
+        <datalist id="preset-suggestions">
+          <!-- Populated from /api/presets -->
+        </datalist>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of Units</label>
+        <input type="number" id="subj-units-input" class="form-input" min="1" max="20" value="5" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Difficulty Level (1 = Easy, 5 = Very Hard)</label>
+        <select id="subj-diff-input" class="form-select">
+          <option value="1">Level 1 - Easy</option>
+          <option value="2">Level 2 - Moderate</option>
+          <option value="3" selected>Level 3 - Medium</option>
+          <option value="4">Level 4 - Hard</option>
+          <option value="5">Level 5 - Very Hard</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Exam Date & Time</label>
+        <input type="datetime-local" id="subj-exam-input" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Theme Color Tag</label>
+        <select id="subj-color-input" class="form-select">
+          <option value="#ef4444">Coral Red</option>
+          <option value="#f59e0b">Amber Gold</option>
+          <option value="#10b981">Emerald Green</option>
+          <option value="#8b5cf6">Electric Violet</option>
+          <option value="#06b6d4" selected>Cyan Blue</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Save Subject</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL 2: ADD TASK -->
+<div class="modal-overlay" id="modal-add-task">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">Add Study Task</h3>
+      <button class="close-modal-btn" id="close-add-task-modal">&times;</button>
+    </div>
+    <form id="form-add-task">
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <select id="task-subject-select" class="form-select" required>
+          <option value="">Select Subject...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Task Title / Topic</label>
+        <input type="text" id="task-title-input" class="form-input" placeholder="e.g. Study Normalization, Inheritance" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estimated Hours</label>
+        <input type="number" step="0.5" id="task-hours-input" class="form-input" value="1.0" min="0.5" max="10.0" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Deadline</label>
+        <input type="date" id="task-deadline-input" class="form-input">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Create Task</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

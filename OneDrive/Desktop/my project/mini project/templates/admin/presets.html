@@ -1,0 +1,75 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">
+    <h1>Subject Presets Management</h1>
+    <p>Manage master suggested subjects offered as autocompletion options to students when creating new subjects.</p>
+  </div>
+  <button class="btn btn-primary" id="btn-open-add-preset">+ Add New Preset</button>
+</div>
+
+<!-- Presets Grid -->
+<div class="subjects-grid">
+  {% if presets and presets|length > 0 %}
+    {% for p in presets %}
+    <div class="glass-card subject-card">
+      <div class="subject-header">
+        <h3 class="subject-title">{{ p.name }}</h3>
+        <button class="btn-danger-sm" onclick="deletePreset({{ p.id }})">Delete</button>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 0.5rem;">
+        Default Difficulty: <strong>Level {{ p.default_difficulty }}/5</strong>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">
+        Category: <span class="subj-pill" style="background:var(--accent-cyan);">{{ p.category }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state-box" style="grid-column: 1/-1;">
+      <div style="font-size:2.5rem; margin-bottom:0.5rem;">📚</div>
+      <h3>No subject presets found</h3>
+      <p>Click "+ Add New Preset" to define master suggested subjects.</p>
+    </div>
+  {% endif %}
+</div>
+
+<!-- MODAL: ADD PRESET -->
+<div class="modal-overlay" id="modal-add-preset">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">Add Master Subject Preset</h3>
+      <button class="close-modal-btn" id="close-add-preset-modal">&times;</button>
+    </div>
+    <form id="form-add-preset">
+      <div class="form-group">
+        <label class="form-label">Preset Subject Name</label>
+        <input type="text" id="preset-name-input" class="form-input" placeholder="e.g. Artificial Intelligence, Cloud Computing" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Default Difficulty (1 to 5)</label>
+        <select id="preset-diff-input" class="form-select">
+          <option value="1">Level 1 - Easy</option>
+          <option value="2">Level 2 - Moderate</option>
+          <option value="3" selected>Level 3 - Medium</option>
+          <option value="4">Level 4 - Hard</option>
+          <option value="5">Level 5 - Very Hard</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <input type="text" id="preset-cat-input" class="form-input" value="Computer Science" placeholder="e.g. Computer Science, Mathematics" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Save Subject Preset</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
